@@ -179,7 +179,7 @@ function valida(n) {
   if (n === 2) ok = [marca('#fVende', val('#fVende').length > 1), grupo('precio'), grupo('facturacion'), grupo('tiempo'), grupo('seguidores')].every(Boolean);
   if (n === 3) ok = [grupo('leads'), marca('#fObj', val('#fObj').length > 2)].every(Boolean);
   if (n === 4) {
-    ok = [grupo('cuando'), grupo('inversion'), grupo('origen')].every(Boolean);
+    ok = [grupo('cuando'), grupo('inversion'), grupo('presupuesto'), grupo('origen')].every(Boolean);
     if (ok && !$('#fOk').checked) { $('#fErr').textContent = 'Marca la casilla para poder enviarlo.'; return false; }
   }
   if (!ok) $('#fErr').textContent = 'Revisa los campos marcados.';
@@ -199,7 +199,7 @@ $('#fNext').addEventListener('click', async () => {
     nombre: val('#fNom'), correo: val('#fMail'), usuario: val('#fUser'), redes: varios('redes').filter(r => r !== 'Todas'), whatsapp: val('#fWa') || null,
     vende: val('#fVende'), precio: uno('precio'), facturacion: uno('facturacion'), tiempo: uno('tiempo'), seguidores: uno('seguidores'),
     leads: uno('leads'), probado: varios('probado'), objetivo: val('#fObj'), problema: val('#fProb') || null,
-    cuando: uno('cuando'), inversion: uno('inversion'), origen: uno('origen'),
+    cuando: uno('cuando'), inversion: uno('inversion'), presupuesto: uno('presupuesto'), origen: uno('origen'),
   };
   const nombre = limpia(fila.nombre.split(' ')[0]);
   const conBD = CONFIG.supabase.url && CONFIG.supabase.key;
@@ -217,7 +217,7 @@ $('#fNext').addEventListener('click', async () => {
     `· Nombre: ${fila.nombre}`, `· Correo: ${fila.correo}`, `· Cuenta: ${fila.usuario} (${fila.redes.join(', ') || '-'})`,
     `· Vendo: ${fila.vende}`, `· Precio: ${fila.precio}`, `· Facturación: ${fila.facturacion}`, `· Vendiendo desde: ${fila.tiempo}`, `· Seguidores: ${fila.seguidores}`,
     `· Conversaciones al mes: ${fila.leads}`, `· He probado: ${fila.probado.join(', ') || '-'}`, `· Objetivo 90 días: ${fila.objetivo}`, `· Lo que me frena: ${fila.problema || '-'}`,
-    `· Empezar: ${fila.cuando}`, `· Inversión: ${fila.inversion}`, `· Te conocí por: ${fila.origen}`,
+    `· Empezar: ${fila.cuando}`, `· Inversión: ${fila.inversion}`, `· Presupuesto: ${fila.presupuesto}`, `· Te conocí por: ${fila.origen}`,
   ].concat(fila.whatsapp ? [`· WhatsApp: ${fila.whatsapp}`] : []).join('\n');
   const A = [];
   if (ok) {
