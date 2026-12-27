@@ -10,8 +10,8 @@ const CONFIG = {
   precio:     '',   // ej.: '990 € (solo 3 plazas)'. Vacío = "se habla en la llamada"
   reto: {
     inicio: '2026-12-21',   // Día 1 del reto (lunes)
-    seguidores: 0, conversaciones: 0, llamadas: 0,  // poner los números reales cada sábado
-    actualizado: '',        // ej.: 'sábado 26/12'
+    seguidores: 82, conversaciones: 0, llamadas: 0,  // poner los números reales cada sábado
+    actualizado: 'domingo 27/12',// ej.: 'sábado 26/12'
   },
   // Formulario: tabla "solicitudes_x" de Supabase (ver servidor/solicitudes_x.sql).
   // Si falla, el formulario ofrece mandar la solicitud por mensaje de Instagram. La clave es pública: solo permite AÑADIR.
@@ -61,7 +61,7 @@ const reto = (() => {
   else if (dia <= 90) { n = dia; txt = `En marcha desde el ${fecha}`; chip = `Reto en directo · Día ${dia}/90`; }
   else { n = 90; txt = 'Reto completado. Mira los números en Instagram.'; chip = 'Reto 0 → 90 completado'; }
   $('#cntTxt').textContent = txt; $('#retoChip').textContent = chip;
-  if (R.actualizado) $('#statNote').textContent = `Números reales, actualizados el ${R.actualizado}.`;
+  if (R.actualizado) $('#statNote').textContent = `Seguidores de Instagram, TikTok y YouTube juntos, a ${R.actualizado}.`;
   else if (!R.seguidores && !R.conversaciones && !R.llamadas) $('#statNote').textContent = 'Punto de partida: cuenta nueva. Los números se actualizan cada sábado.';
   return { n };
 })();
