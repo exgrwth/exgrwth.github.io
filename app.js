@@ -4,7 +4,7 @@ const CONFIG = {
   dm:         'https://ig.me/m/ex.mkt',
   calendario: '',   // enlace de Cal.com o Calendly, si un día se usa
   // Tabla "solicitudes_x" de Supabase (servidor/solicitudes_x.sql). La clave es pública: solo permite AÑADIR.
-  supabase: { url: 'https://hzefjsmmzxrekptjirnr.supabase.co', key: 'sb_publishable_33kG-hHuvvBchTkt0Nepxg_enr9vJbV' },
+  supabase: { url: 'https://xaohjpsaphzjiwwiozit.supabase.co', key: 'sb_publishable_HPxCu6C9YKhPomAFJHECaQ_uN1pkhtP' },
 };
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 $('#yr').textContent = new Date().getFullYear();

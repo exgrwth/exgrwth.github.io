@@ -262,3 +262,22 @@ main,.pie{margin-left:var(--barra);container-type:inline-size}
 
 .llevas{list-style:none;margin:44px 0 56px;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.llevas li{border:1px solid #4a4d52;border-radius:18px;padding:24px 22px;background:#121315}.llevas h3{font:400 28px/1.08 An,Anton,Impact,sans-serif;text-transform:uppercase;margin:0 0 12px;color:#fff}.llevas p{margin:0;color:#c9ccd1;font-size:16px;line-height:1.5}
 @media(max-width:1180px){.llevas{grid-template-columns:1fr 1fr}}@media(max-width:620px){.llevas{grid-template-columns:1fr;margin:30px 0 40px}}
+
+/* portada en móvil: la X con la conversación arriba y el título justo debajo, todo en la primera pantalla */
+@media(max-width:620px){
+  .inicio{padding-top:22px;padding-bottom:40px;align-items:start}
+  .inicio .in{gap:0}
+  .inicio .charla{order:-1;max-width:none;width:100%;aspect-ratio:350/250;margin:0 0 18px}
+  .inicio .charla svg{display:none}
+  .inicio .charla>img{inset:0;height:100%;object-fit:cover}
+  .inicio .charla ol{justify-content:space-between;gap:0;padding:14px 0 18px;font-size:15px}
+  .inicio .charla li{padding:.65em 1em;border-radius:17px}
+  .inicio .charla li:nth-child(1){margin-left:-6px}
+  .inicio .charla li:nth-child(2){margin-right:-6px;max-width:68%}
+  .inicio .charla li:nth-child(3){display:none}
+  .inicio .charla li:nth-child(4){border-radius:0;align-self:flex-start;margin-left:10%;padding-right:3em;animation-delay:1.55s;box-shadow:none;outline:0}
+  .inicio .tit .peq{font-size:clamp(20px,6.1vw,25px)}
+  .inicio .tit .gran{font-size:27.2vw}
+  .inicio .sub{margin-bottom:22px;font-size:17px;line-height:1.45}
+  .inicio .nota{margin-top:18px}
+}
