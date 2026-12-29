@@ -657,6 +657,7 @@ async function quitarCuenta(p, recargar){
 
 /* ================= arranque ================= */
 async function arrancar(){
+  if(REAL) document.querySelector('.demo-links')?.remove();
   if(DEMO){ sb = demoClient(DEMO==='nuevo'?'cliente':DEMO, DEMO==='nuevo'); document.body.insertAdjacentHTML('beforeend', `<div class="demo-banner">Demo · datos de ejemplo · ver como ${['equipo','trabajador','entrada','nuevo','cliente'].map(m=>`<a href="#demo-${m}" style="${DEMO===m?'font-weight:700':''}">${{equipo:'socio',entrada:'entrada del cliente',nuevo:'su primer día',cliente:'su día 12'}[m]||m}</a>`).join('')}${SUPABASE_URL?`<a href="${location.pathname}">salir</a>`:''}</div>`); }
   if(!sb){ $('#login').classList.remove('hide'); $('#loginBox').innerHTML='<p class="small" style="margin:0">El CRM todavía no está conectado a su base de datos. Mientras tanto puedes ver la demo.</p>'; return; }
   if(DEMO==='entrada'){ $('#login').classList.remove('hide'); document.querySelector('.demo-links').remove(); $('#lNom').value='Marta'; $('#lPass').value='ejemplo1'; return; }
