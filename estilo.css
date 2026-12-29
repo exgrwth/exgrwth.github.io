@@ -205,7 +205,7 @@ main,.pie{margin-left:var(--barra);container-type:inline-size}
 .etapas li::before{border-radius:50%;border-color:#85888e;background:#0e0e10}
 .etapas li:not(:last-child)::after{background:#54575c}
 .etapas .ya::before{background:#fff;border-color:#fff}.etapas .ya::after{background:#fff!important}
-.etapas .aqui::before{background:#fff}
+.etapas .aqui::before{background:#fff;border-radius:0}
 .etapas .ya b,.etapas .aqui b{color:#fff}
 .campo{padding:clamp(28px,4cqw,56px)}
 .preg input[type=text],.preg input[type=email],.preg input[type=tel],.preg textarea{background:#f3f3f5;border-radius:14px;padding:14px 18px}
