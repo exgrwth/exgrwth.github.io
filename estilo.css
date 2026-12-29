@@ -198,7 +198,7 @@ main,.pie{margin-left:var(--barra);container-type:inline-size}
 .cabeza{margin-bottom:clamp(56px,6.4cqw,88px)}
 /* el eco de los títulos, en la caja: tres contornos que se apagan por debajo */
 .solicitud{position:relative;border-radius:28px;grid-template-columns:300px minmax(0,1fr);margin-bottom:44px;
-  box-shadow:0 12px 0 -1.5px #0a0a0b,0 12px 0 0 #85888e,0 24px 0 -1.5px #0a0a0b,0 24px 0 0 #54575c,0 36px 0 -1.5px #0a0a0b,0 36px 0 0 #303236}
+  box-shadow:0 0 0 2px #fff,0 14px 0 .5px #0a0a0b,0 14px 0 2px #85888e,0 26px 0 .5px #0a0a0b,0 26px 0 2px #54575c,0 38px 0 .5px #0a0a0b,0 38px 0 2px #303236}
 .etapas{position:relative;border-radius:28px 0 0 28px;padding:48px 0 190px 34px;overflow:hidden;background:linear-gradient(rgba(14,14,16,.95) 45%,rgba(14,14,16,.5)),url(assets/charol.webp) 30% 100%/auto 90% #0e0e10}
 .etapas::after{content:"";position:absolute;left:34px;bottom:40px;width:96px;height:75px;background:url(assets/logo.svg) center/contain no-repeat}
 .etapas li{color:#b4b7bc}
