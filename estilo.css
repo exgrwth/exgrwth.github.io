@@ -192,8 +192,29 @@ main,.pie{margin-left:var(--barra);container-type:inline-size}
 .pie .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 40px;padding:28px clamp(20px,5.4cqw,84px);max-width:none;font-size:15px}
 .pie .soc{display:none}
 
+/* ---------- títulos pequeños en Anton y solicitud redondeada con la línea gráfica (29/12) ---------- */
+.serv h3,.dias h3,.hoja h3,.pasos h3{font:400 clamp(30px,3.3cqw,42px)/1.08 var(--t);letter-spacing:.005em;word-spacing:.04em;text-transform:uppercase}
+.dias h3{font-size:clamp(34px,3.4cqw,44px)}.hoja h3{font-size:clamp(34px,3.6cqw,48px)}.pasos h3{font-size:clamp(28px,2.7cqw,36px)}
+.cabeza{margin-bottom:clamp(56px,6.4cqw,88px)}
+/* el eco de los títulos, en la caja: tres contornos que se apagan por debajo */
+.solicitud{position:relative;border-radius:28px;grid-template-columns:300px minmax(0,1fr);margin-bottom:44px;
+  box-shadow:0 12px 0 -1.5px #0a0a0b,0 12px 0 0 #85888e,0 24px 0 -1.5px #0a0a0b,0 24px 0 0 #54575c,0 36px 0 -1.5px #0a0a0b,0 36px 0 0 #303236}
+.etapas{position:relative;border-radius:28px 0 0 28px;padding:48px 0 190px 34px;overflow:hidden;background:linear-gradient(rgba(14,14,16,.95) 45%,rgba(14,14,16,.5)),url(assets/charol.webp) 30% 100%/auto 90% #0e0e10}
+.etapas::after{content:"";position:absolute;left:34px;bottom:40px;width:96px;height:75px;background:url(assets/logo.svg) center/contain no-repeat}
+.etapas li{color:#b4b7bc}
+.etapas li::before{border-radius:50%;border-color:#85888e;background:#0e0e10}
+.etapas li:not(:last-child)::after{background:#54575c}
+.etapas .ya::before{background:#fff;border-color:#fff}.etapas .ya::after{background:#fff!important}
+.etapas .aqui::before{background:#fff}
+.etapas .ya b,.etapas .aqui b{color:#fff}
+.campo{padding:clamp(28px,4cqw,56px)}
+.preg input[type=text],.preg input[type=email],.preg input[type=tel],.preg textarea{background:#f3f3f5;border-radius:14px;padding:14px 18px}
+.preg input:focus,.preg textarea:focus{background:#fff}
+.op{gap:10px}.op label{border-radius:14px;padding:12px 16px;border-color:#c3c5cb}
+.op input[type=checkbox]{border-radius:5px}
+
 /* ---------- pantallas medianas y móvil ---------- */
-@media (max-width:1240px){:root{--barra:200px}.barra{padding-left:22px}.barra .btn{margin-right:16px;padding-left:20px;padding-right:38px}.solicitud{grid-template-columns:220px minmax(0,1fr)}.etapas{padding-left:22px}}
+@media (max-width:1240px){:root{--barra:200px}.barra{padding-left:22px}.barra .btn{margin-right:16px;padding-left:20px;padding-right:38px}.solicitud{grid-template-columns:240px minmax(0,1fr)}.etapas{padding-left:24px}.etapas::after{left:24px}}
 @media (max-width:1020px){
   html{scroll-padding-top:60px}
   .barra{inset:0;width:auto;z-index:40;padding:92px var(--pm) 28px;border:0;overflow-y:auto;visibility:hidden;opacity:0;transition:opacity .25s,visibility .25s;--pm:24px}
@@ -219,7 +240,7 @@ main,.pie{margin-left:var(--barra);container-type:inline-size}
   .pasos{grid-template-columns:minmax(0,1fr);gap:6px}
   .pasos li,.pasos li:first-child,.pasos li:last-child{--c:26px;margin:0;min-height:0;display:grid;grid-template-columns:54px minmax(0,1fr);gap:0 14px;padding:20px 40px 22px 20px;clip-path:polygon(0 0,calc(100% - var(--c)) 0,100% 50%,calc(100% - var(--c)) 100%,0 100%)}
   .pasos span{grid-row:1/3;font-size:66px;margin:0}
-  .pasos h3{margin:4px 0 6px;font-size:19px}
+  .pasos h3{margin:4px 0 6px;font-size:30px}
   .pasos p{padding:0}
   .serv li{grid-template-columns:minmax(0,1fr);padding-right:36px}
   .dias{grid-template-columns:minmax(0,1fr)}
@@ -230,10 +251,11 @@ main,.pie{margin-left:var(--barra);container-type:inline-size}
   .fit{grid-template-columns:minmax(0,1fr)}
   .solicitud{grid-template-columns:minmax(0,1fr);margin:0 calc(var(--pad)*-1 + 8px)}
   .etapas{display:none}
-  .campo{min-height:0;padding:22px 18px 26px}
+  .solicitud{border-radius:22px}
+  .campo{min-height:0;padding:30px 20px 28px}
   .avance{display:block;margin-bottom:26px;font-size:15px;font-weight:600}
   .avance div{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin-top:10px}
-  .avance i{height:5px;background:#cfd1d6}.avance i.on{background:#0a0a0b}
+  .avance i{height:5px;border-radius:3px;background:#cfd1d6}.avance i.on{background:#0a0a0b}
 }
 @container (max-width:560px){.op{--n:2!important}.op.una{--n:1!important}.op label{font-size:15px;padding:10px;gap:9px}.faq summary{padding:21px 0;font-size:18px}.par{grid-template-columns:minmax(0,1fr)}.btn{white-space:normal}.pasa .btn{flex:1;max-width:240px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,::before,::after{animation:none!important;transition:none!important}}
