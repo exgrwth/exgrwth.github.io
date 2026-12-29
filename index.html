@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>X · Mentoría de growth para expertos que venden por redes</title>
+<title>X · Convierte tu contenido en clientes</title>
 <meta name="description" content="Ayudo a expertos (coaches, consultores y formadores) a convertir su contenido de Instagram, TikTok y YouTube en conversaciones, llamadas y clientes con el Embudo Fantasma.">
-<meta name="theme-color" content="#f3f3f4">
+<meta name="theme-color" content="#0a0a0b">
 <meta property="og:type" content="website">
 <meta property="og:title" content="X · Convierte tu contenido en clientes">
 <meta property="og:description" content="Mentoría de growth para expertos que venden por redes sociales. Método Embudo Fantasma.">
@@ -16,306 +16,89 @@
 <link rel="icon" href="assets/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon_32.png">
 <link rel="apple-touch-icon" href="assets/favicon_180.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&family=Unbounded:wght@900&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="assets/x_frente_r.webp">
-<link rel="stylesheet" href="estilo.css?v=2912">
-<script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('js')</script>
+<link rel="preload" as="font" type="font/woff" href="assets/anton.woff" crossorigin>
+<link rel="preload" as="font" type="font/woff" href="assets/unbounded.woff" crossorigin>
+<link rel="preload" as="font" type="font/woff" href="assets/inter500.woff" crossorigin>
+<link rel="stylesheet" href="estilo.css?v=2912c">
 </head>
 <body>
-<!-- ============ MENÚ ============ -->
-<header class="nav claro" id="nav">
-  <a href="#top" class="brand" data-link aria-label="X, inicio"><span></span></a>
-  <nav class="links" aria-label="Principal">
-    <a href="#metodo" data-link>Método</a>
-    <a href="#servicios" data-link>Qué hacemos</a>
-    <a href="#mentoria" data-link>Mentoría</a>
-    <a href="#preguntas" data-link>Preguntas</a>
-  </nav>
-  <a href="#aplicar" class="btn btn-sm" data-link>Aplicar</a>
-  <button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false"><i></i><i></i></button>
+<div class="movil"><a href="#inicio" aria-label="X, inicio"><img src="assets/logo.svg" alt="" width="32" height="25"></a><p id="donde">Inicio</p><button type="button" id="menu" aria-expanded="false" aria-controls="barra">Menú</button></div>
+<header class="barra" id="barra">
+  <a class="marca" href="#inicio" aria-label="X, inicio"><img src="assets/logo.svg" alt="" width="42" height="32"></a>
+  <nav class="ruta" aria-label="Secciones"><i></i><a href="#inicio">Inicio</a><a href="#metodo">Método</a><a href="#servicios">Qué hacemos</a><a href="#mentoria">Mentoría</a><a href="#para-ti">¿Es para ti?</a><a href="#preguntas">Preguntas</a><a href="#aplicar">Solicitud</a></nav>
+  <a class="btn" href="#aplicar">Aplicar</a>
+  <div class="soc"><a href="https://instagram.com/ex.mkt" target="_blank" rel="noopener" aria-label="Instagram de X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 8.2A3.2 3.2 0 1 1 12 8.8a3.2 3.2 0 0 1 0 6.4zM17.3 5.5a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4zM21.9 7.6c-.1-1.6-.4-3-1.6-4.2-1.2-1.2-2.6-1.5-4.2-1.6C14.5 1.7 9.5 1.7 7.9 1.8 6.3 1.9 4.9 2.2 3.7 3.4 2.5 4.6 2.2 6 2.1 7.6 2 9.2 2 14.8 2.1 16.4c.1 1.6.4 3 1.6 4.2 1.2 1.2 2.6 1.5 4.2 1.6 1.6.1 6.6.1 8.2 0 1.6-.1 3-.4 4.2-1.6 1.2-1.2 1.5-2.6 1.6-4.2.1-1.6.1-7.2 0-8.8zM19.8 18.6c-.3.9-1 1.5-1.9 1.9-1.3.5-4.4.4-5.9.4s-4.6.1-5.9-.4c-.9-.3-1.5-1-1.9-1.9-.5-1.3-.4-4.4-.4-5.9s-.1-4.6.4-5.9c.3-.9 1-1.5 1.9-1.9C7.4 4.4 10.5 4.5 12 4.5s4.6-.1 5.9.4c.9.3 1.5 1 1.9 1.9.5 1.3.4 4.4.4 5.9s.1 4.6-.4 5.9z"/></svg></a><a href="https://www.tiktok.com/@ex.mkt" target="_blank" rel="noopener" aria-label="TikTok de X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.6 2h-3.4v13.4a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1V9.1a6.3 6.3 0 1 0 5.4 6.3V8.6a8 8 0 0 0 4.4 1.3V6.5a4.5 4.5 0 0 1-4.4-4.5z"/></svg></a><a href="https://www.youtube.com/@exmkt" target="_blank" rel="noopener" aria-label="YouTube de X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.8 15.1V8.9l5.8 3.1-5.8 3.1z"/></svg></a></div>
 </header>
-<div class="mmenu claro" id="mmenu">
-    <a href="#metodo" data-link>Método</a>
-    <a href="#servicios" data-link>Qué hacemos</a>
-    <a href="#mentoria" data-link>Mentoría</a>
-    <a href="#preguntas" data-link>Preguntas</a>
-  <a href="#aplicar" data-link class="btn">Aplicar a la mentoría</a>
-</div>
 
-<main id="top">
-<!-- ============ INICIO · blanco ============ -->
-<section class="hero claro" id="hero">
-  <div class="wrap">
-    <div class="hero-txt">
-      <h1 class="tit rv"><span class="ancha">Convierte tu<br>contenido en</span> <span class="eco charol"><b>Clientes</b></span></h1>
-      <p class="lead rv">Ayudo a expertos a vender por redes sociales con el Embudo Fantasma.</p>
-      <div class="ctas rv">
-        <a href="#aplicar" class="btn" data-link>Aplicar a la mentoría</a>
-        <a href="https://ig.me/m/ex.mkt" class="btn btn-ghost" target="_blank" rel="noopener">Escríbeme por Instagram</a>
-      </div>
-      <p class="nota rv">X es un personaje creado con IA. Detrás hay una persona real.</p>
-    </div>
-    <div class="escena" aria-hidden="true"><img class="equis" src="assets/x_charol.webp" alt="" width="1200" height="928"><svg class="aro atras" viewBox="0 0 900 900"><g transform="rotate(-8 443 590)"><path d="M53 590A390 66 0 0 1 833 590"/></g></svg><img class="px" src="assets/x_frente_r.webp" alt="" width="1200" height="1200" fetchpriority="high"><svg class="aro delante" viewBox="0 0 900 900"><g transform="rotate(-8 443 590)"><path d="M53 590A390 66 0 0 0 833 590"/></g></svg></div>
+<main>
+<section class="sec blanco inicio" id="inicio"><div class="in">
+  <div>
+    <h1 class="tit"><span class="peq">Convierte tu contenido en</span> <span class="gran "><i aria-hidden="true">Clientes</i><i aria-hidden="true">Clientes</i><i aria-hidden="true">Clientes</i><b>Clientes</b></span></h1>
+    <p class="sub">Ayudo a expertos a vender por redes sociales con un sistema que lleva a la gente del vídeo a la llamada.</p>
+    <div class="accion"><a class="btn" href="#aplicar">Aplicar a la mentoría</a><a class="enl" href="https://ig.me/m/ex.mkt" target="_blank" rel="noopener">Escríbeme por Instagram</a></div>
+    <p class="nota">X es un personaje creado con IA. Detrás hay una persona real.</p>
   </div>
-</section>
-
-<!-- ============ PROBLEMA · negro ============ -->
-<section class="problema oscuro sec" id="problema">
-  <div class="wrap">
-    <p class="manifest" id="manif">Tienes visitas. Tienes seguidores. Y nadie te escribe. No te falta alcance: te falta un camino que lleve a la gente del vídeo a la conversación.</p>
-    <div class="fin rv"><a href="#metodo" class="btn" data-link>Ver el camino</a></div>
-  </div>
-</section>
-
-<!-- ============ MÉTODO · blanco ============ -->
-<section class="metodo claro sec" id="metodo">
-  <div class="wrap">
-    <h2 class="tit rv"><span class="ancha">El embudo</span> <span class="eco charol"><b>Fantasma</b></span></h2>
-    <p class="sub rv">Así llega un cliente. Cuatro pasos que siguen en marcha mientras tú atiendes a los tuyos.</p>
-    <ol class="camino">
-      <li class="rv"><span class="n">1</span><h3>Vídeo</h3><p>Un guion que vende: gancho, idea y un final que pide algo. Te ve gente que aún no te conoce.</p></li>
-      <li class="rv"><span class="n">2</span><h3>Palabra</h3><p>Comentan una palabra y les llega al momento algo útil por mensaje.</p></li>
-      <li class="rv"><span class="n">3</span><h3>Mensaje</h3><p>Habláis de su caso con mensajes ya preparados para saber quién encaja.</p></li>
-      <li class="rv"><span class="n">4</span><h3>Llamada</h3><p>Solo hablas con quien puede y quiere trabajar contigo.</p></li>
+  <div class="charla" role="img" aria-label="Ejemplo de conversación: alguien comenta la palabra PLAN, recibe el recurso, cuenta qué vende y acaba en una llamada">
+    <img src="assets/x_charol.webp" alt="" width="1200" height="928" fetchpriority="high">
+    <svg viewBox="0 0 560 570" aria-hidden="true"><path d="M-20 390C60 250 520 180 578 236S420 420 180 424"/></svg>
+    <ol aria-hidden="true">
+      <li class="ella"><small>Comentario en tu vídeo</small>PLAN</li>
+      <li class="yo"><small>Mensaje automático</small>Aquí lo tienes. ¿Qué vendes ahora mismo?</li>
+      <li class="ella">Una mentoría de nutrición. Tengo visitas, pero nadie me escribe.</li>
+      <li class="fin">Llamada, jueves a las 17:00</li>
     </ol>
   </div>
-</section>
+</div></section>
 
-<!-- ============ QUÉ HACEMOS · negro ============ -->
-<section class="servicios oscuro sec" id="servicios">
-  <div class="wrap dos">
-    <div class="escena" aria-hidden="true"><img class="equis" src="assets/x_charol.webp" alt="" width="1200" height="928"><svg class="aro atras" viewBox="0 0 900 900"><g transform="rotate(-8 443 640)"><path d="M53 640A390 66 0 0 1 833 640"/></g></svg><img class="px" src="assets/x_senala_r.webp" alt="" width="1200" height="1200" loading="lazy"><svg class="aro delante" viewBox="0 0 900 900"><g transform="rotate(-8 443 640)"><path d="M53 640A390 66 0 0 0 833 640"/></g></svg></div>
-    <div>
-      <h2 class="tit rv"><span class="ancha">Todo lo que<br>necesitas para</span> <span class="eco "><b>Vender</b></span></h2>
-      <ul class="lista">
-        <li class="rv"><h3>Marketing y growth</h3><p>Tu oferta clara, tu perfil listo y un plan de qué publicar para llegar a una llamada.</p></li>
-        <li class="rv"><h3>Contenido y edición</h3><p>Guiones y vídeos con ritmo para Instagram, TikTok y YouTube Shorts.</p></li>
-        <li class="rv"><h3>Páginas web</h3><p>Quien llega desde tus redes entiende qué vendes y sabe qué hacer después.</p></li>
-        <li class="rv"><h3>Automatización con IA</h3><p>Mensajes que contestan por ti y un CRM con todos tus contactos y su siguiente paso.</p></li>
-        <li class="rv"><h3>Aplicaciones a medida</h3><p>Una herramienta pensada para tu forma de trabajar, conectada con lo demás.</p></li>
-      </ul>
-      <div class="tras rv"><a href="#aplicar" class="btn" data-link>Contar mi caso</a></div>
-    </div>
+<section class="sec negro" id="metodo"><div class="in">
+  <h2 class="tit"><span class="peq">El embudo</span> <span class="gran "><i aria-hidden="true">Fantasma</i><i aria-hidden="true">Fantasma</i><i aria-hidden="true">Fantasma</i><b>Fantasma</b></span></h2>
+  <p class="sub">Tienes visitas y seguidores, y nadie te escribe. No te falta alcance: te falta un camino. Este tiene cuatro pasos y sigue en marcha mientras atiendes a tus clientes.</p>
+  <ol class="pasos"><li><span>1</span><h3>Vídeo</h3><p>Un guion con gancho, idea y un final que pide algo. Te ve gente que aún no te conoce.</p></li><li><span>2</span><h3>Palabra</h3><p>Comentan una palabra y al momento reciben algo útil por mensaje.</p></li><li><span>3</span><h3>Mensaje</h3><p>Habláis de su caso, con preguntas ya preparadas para saber quién encaja.</p></li><li><span>4</span><h3>Llamada</h3><p>Solo hablas con quien puede y quiere trabajar contigo.</p></li></ol>
+</div></section>
+
+<section class="sec blanco" id="servicios"><div class="in">
+  <h2 class="tit"><span class="peq">Todo lo que necesitas para</span> <span class="gran "><i aria-hidden="true">Vender</i><i aria-hidden="true">Vender</i><i aria-hidden="true">Vender</i><b>Vender</b></span></h2>
+  <ul class="serv"><li><h3>Marketing y growth</h3><p>Tu oferta clara, tu perfil listo y un plan de qué publicar para llegar a una llamada.</p></li><li><h3>Contenido y edición</h3><p>Guiones y vídeos con ritmo para Instagram, TikTok y YouTube Shorts.</p></li><li><h3>Páginas web</h3><p>Quien llega desde tus redes entiende qué vendes y sabe qué hacer después.</p></li><li><h3>Automatización con IA</h3><p>Mensajes que contestan por ti y un CRM con cada contacto y su siguiente paso.</p></li><li><h3>Aplicaciones a medida</h3><p>Una herramienta pensada para tu forma de trabajar, conectada con lo demás.</p></li></ul>
+</div></section>
+
+<section class="sec negro mentoria" id="mentoria"><div class="in">
+  <h2 class="tit"><span class="peq">Tu sistema en</span> <span class="gran til"><i aria-hidden="true">30 días</i><i aria-hidden="true">30 días</i><i aria-hidden="true">30 días</i><b>30 días</b></span></h2>
+  <p class="sub">La mentoría Embudo Fantasma: lo montamos juntos sobre tu cuenta y tu oferta, con sesiones uno a uno.</p>
+  <ol class="dias"><li><b>Días 1 a 7</b><h3>Base</h3><p>Tu oferta en una frase.</p><p>Nombre, bio, fijados y destacadas pensados para vender.</p></li><li><b>Días 8 a 15</b><h3>Contenido</h3><p>Tus primeros guiones de reels y shorts.</p><p>Una semana tipo de historias.</p></li><li><b>Días 16 a 22</b><h3>Automático</h3><p>Tu palabra clave y tu recurso gratis.</p><p>Los mensajes que salen solos del comentario al privado.</p></li><li><b>Días 23 a 30</b><h3>Ventas</h3><p>Guía de mensajes para filtrar y agendar.</p><p>Revisión de todo e informe con los siguientes pasos.</p></li></ol>
+  <div class="accion"><a class="btn" href="#aplicar">Quiero aplicar</a><p id="precio">El precio se habla en la llamada, cuando veamos si encaja.</p></div>
+</div></section>
+
+<section class="sec plata" id="para-ti"><div class="in">
+  <h2 class="tit"><span class="peq">¿Esto es</span> <span class="gran "><i aria-hidden="true">Para ti?</i><i aria-hidden="true">Para ti?</i><i aria-hidden="true">Para ti?</i><b>Para ti?</b></span></h2>
+  <div class="fit"><div class="si"><h3>Sí, si</h3><ul><li>Eres coach, consultor, formador o vendes lo que sabes.</li><li>Ya vendes algo, mejor si cuesta 500 € o más.</li><li>Tienes visitas, pero pocas conversaciones y llamadas.</li><li>No quieres pasarte el día grabando.</li></ul></div><div class="no"><h3>No, si</h3><ul><li>Buscas una fórmula mágica para hacerte viral.</li><li>Aún no tienes nada que vender. Empieza por el plan gratis.</li><li>Quieres aprender a hacer vídeos con IA. Esto va de vender.</li><li>No vas a aplicar lo que montemos.</li></ul></div></div>
+</div></section>
+
+<section class="sec blanco" id="preguntas"><div class="in duo">
+  <div>
+    <h2 class="tit"><span class="peq">Hola,</span> <span class="gran "><i aria-hidden="true">Soy X</i><i aria-hidden="true">Soy X</i><i aria-hidden="true">Soy X</i><b>Soy X</b></span></h2>
+    <p class="sub">La máscara es la marca, no lo que vendo: aquí se viene a conseguir clientes. Detrás hay una persona que contesta los mensajes y lleva cada llamada.</p>
+    <figure><img src="assets/x_charol.webp" alt="" width="1200" height="928" loading="lazy"><img src="assets/x_frente_m.webp" alt="X, personaje enmascarado creado con IA" width="820" height="820" loading="lazy"></figure>
   </div>
-</section>
+  <div class="faq"><details name="faq" open><summary>¿Eres una IA?</summary><p>X es un personaje creado con IA y siempre va con su etiqueta. Los mensajes y las llamadas los lleva una persona real.</p></details><details name="faq"><summary>¿Tengo que grabarme todos los días?</summary><p>No. El método saca varias piezas de una sola idea, para que el sistema trabaje aunque no publiques a diario.</p></details><details name="faq"><summary>¿Sirve para TikTok y YouTube?</summary><p>Sí, para las tres redes. Lo que cambia es dónde ocurre la conversación: normalmente la llevamos a los mensajes de Instagram.</p></details><details name="faq"><summary>¿Cuánto cuesta?</summary><p>Depende de tu punto de partida. Lo vemos en la llamada, cuando sepamos si encaja. Si no encaja, te lo digo.</p></details><details name="faq"><summary>¿Y si todavía no vendo nada?</summary><p>Entonces la mentoría aún no es para ti. Escríbeme <b>PLAN</b> por Instagram y te mando gratis el plan que estoy siguiendo.</p></details><details name="faq"><summary>¿Me garantizas resultados?</summary><p>Te garantizo que montamos todo lo prometido. Los resultados dependen de tu oferta, tu mercado y de que lo apliques.</p></details></div>
+</div></section>
 
-<!-- ============ PARA QUIÉN · blanco ============ -->
-<section class="quien claro sec" id="quien">
-  <div class="wrap">
-    <h2 class="tit rv"><span class="ancha">¿Esto es</span> <span class="eco charol"><b>Para ti?</b></span></h2>
-    <div class="fit">
-      <div class="si rv"><h3>Sí, si…</h3><ul><li>Eres coach, consultor, formador o vendes tu conocimiento.</li><li>Ya vendes algo, idealmente una oferta de 500 € o más.</li><li>Tienes visitas, pero pocas conversaciones y llamadas.</li><li>No quieres pasarte el día grabando.</li></ul></div>
-      <div class="no rv"><h3>No, si…</h3><ul><li>Buscas una fórmula mágica para hacerte viral.</li><li>Aún no tienes nada que vender. Empieza por el plan gratis.</li><li>Quieres aprender a hacer vídeos con IA. Esto va de vender.</li><li>No vas a aplicar lo que montemos.</li></ul></div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ MENTORÍA · negro ============ -->
-<section class="mentoria oscuro sec" id="mentoria">
-  <div class="wrap">
-    <div class="dos">
-      <div>
-        <h2 class="tit rv"><span class="ancha">Tu sistema en</span> <span class="eco tilde"><b>30 días</b></span></h2>
-        <p class="sub rv">La mentoría Embudo Fantasma: lo montamos juntos, paso a paso, sobre tu cuenta y tu oferta.</p>
-        <ul class="incl">
-          <li class="rv"><b>Perfil que convierte</b><span>Nombre, bio, fijados y destacadas pensados para vender.</span></li>
-          <li class="rv"><b>Guiones que venden</b><span>Tus primeros reels y shorts con gancho, idea y un final que pide algo.</span></li>
-          <li class="rv"><b>Flujos automáticos</b><span>Palabras clave y mensajes automáticos del comentario al DM.</span></li>
-          <li class="rv"><b>Del DM a la llamada</b><span>Guía de mensajes para filtrar y agendar sin perseguir a nadie.</span></li>
-          <li class="rv"><b>Historias que venden</b><span>Una semana tipo de historias para generar confianza a diario.</span></li>
-          <li class="rv"><b>Sesiones 1 a 1</b><span>Revisión de lo montado y un informe con los siguientes pasos.</span></li>
-        </ul>
-        <p class="price rv" id="price"><span id="priceTxt">El precio se habla en la llamada, cuando veamos si encaja.</span></p>
-        <a href="#aplicar" class="btn rv" data-link>Quiero aplicar</a>
-      </div>
-      <div class="escena" aria-hidden="true"><img class="equis" src="assets/x_charol.webp" alt="" width="1200" height="928"><svg class="aro atras" viewBox="0 0 900 900"><g transform="rotate(-8 443 600)"><path d="M53 600A390 66 0 0 1 833 600"/></g></svg><img class="px" src="assets/x_sentado_r.webp" alt="" width="1200" height="1200" loading="lazy"><svg class="aro delante" viewBox="0 0 900 900"><g transform="rotate(-8 443 600)"><path d="M53 600A390 66 0 0 0 833 600"/></g></svg></div>
-    </div>
-    <ol class="flow">
-      <li class="rv"><b>Aplicas</b><span>Rellenas el formulario. Son unos 3 minutos.</span></li>
-      <li class="rv"><b>Te escribo</b><span>Miro tu cuenta y te contesto por mensaje.</span></li>
-      <li class="rv"><b>Diagnóstico</b><span>Una llamada corta para ver si encaja.</span></li>
-      <li class="rv"><b>Empezamos</b><span>Montamos tu Embudo Fantasma en 30 días.</span></li>
-    </ol>
-  </div>
-</section>
-
-<!-- ============ QUIÉN ES X Y PREGUNTAS · blanco ============ -->
-<section class="faq claro sec" id="preguntas">
-  <div class="wrap">
-    <h2 class="tit rv"><span class="ancha">Hola,</span> <span class="eco charol"><b>Soy X</b></span></h2>
-    <p class="quienx rv">Un personaje creado con IA. La máscara es la marca, no lo que vendo: aquí se viene a conseguir clientes. Detrás hay una persona real que contesta los mensajes y lleva cada llamada.</p>
-  <div class="qs">
-    <div class="q rv"><button aria-expanded="false">¿Eres una IA?<i></i></button><div class="a"><p>X es un personaje creado con IA y siempre va con su etiqueta. Los mensajes y las llamadas los lleva una persona real.</p></div></div>
-    <div class="q rv"><button aria-expanded="false">¿Tengo que grabarme todos los días?<i></i></button><div class="a"><p>No. El método está pensado para sacar varias piezas de una sola idea y que el sistema trabaje aunque no publiques a diario.</p></div></div>
-    <div class="q rv"><button aria-expanded="false">¿Sirve para TikTok y YouTube o solo para Instagram?<i></i></button><div class="a"><p>Para las tres. El contenido es el mismo; lo que cambia es dónde ocurre la conversación. Normalmente la llevamos a mensajes de Instagram.</p></div></div>
-    <div class="q rv"><button aria-expanded="false">¿Cuánto cuesta?<i></i></button><div class="a"><p id="faqPrecio">Depende de tu punto de partida. Lo vemos en la llamada de diagnóstico, cuando sepamos si encaja. Si no encaja, te lo digo.</p></div></div>
-    <div class="q rv"><button aria-expanded="false">¿Y si todavía no vendo nada?<i></i></button><div class="a"><p>Entonces la mentoría aún no es para ti. Escríbeme <b>PLAN</b> por Instagram y te mando gratis el plan que estoy siguiendo.</p></div></div>
-    <div class="q rv"><button aria-expanded="false">¿Me garantizas resultados?<i></i></button><div class="a"><p>Te garantizo que montamos todo lo prometido. Los resultados dependen de tu oferta, tu mercado y de que lo apliques.</p></div></div>
-  </div>
-  </div>
-</section>
-
-<!-- ============ APLICAR · negro ============ -->
-<section class="aplicar oscuro sec" id="aplicar">
-  <div class="wrap">
-  <div class="ap-side">
-    <h2 class="tit rv"><span class="ancha">Cuéntame<br>qué vendes y</span> <span class="eco "><b>Hablamos</b></span></h2>
-    <p class="sub rv">Son 4 pasos cortos, unos 3 minutos. Leo cada solicitud y te contesto por mensaje.</p>
-    <div class="contact rv" id="contact"></div>
-  </div>
-
-  <form class="form claro rv" id="form" novalidate>
-    <div class="f-top"><span id="fStep">Paso 01 / 04 · Sobre ti</span><div class="f-prog"><i class="on"></i><i></i><i></i><i></i></div></div>
-
-    <div class="pane on" data-p="1">
-      <label class="fld"><span>Nombre</span><input id="fNom" autocomplete="name" placeholder="Tu nombre" required></label>
-      <label class="fld"><span>Correo</span><input id="fMail" type="email" autocomplete="email" placeholder="tu@correo.com" required></label>
-      <label class="fld"><span>Tu cuenta principal (@)</span><input id="fUser" placeholder="@tucuenta" autocapitalize="off" required></label>
-      <div class="fld" data-g="redes"><span>¿En qué redes publicas? <em>(puedes marcar varias)</em></span>
-        <div class="opts">
-          <label><input type="checkbox" name="redes" value="Instagram"><i>Instagram</i></label>
-          <label><input type="checkbox" name="redes" value="TikTok"><i>TikTok</i></label>
-          <label><input type="checkbox" name="redes" value="YouTube"><i>YouTube</i></label>
-          <label><input type="checkbox" name="redes" value="Otras"><i>Otras</i></label>
-          <label><input type="checkbox" name="redes" value="Todas"><i>Todas</i></label>
-        </div>
-      </div>
-      <label class="fld"><span>WhatsApp <em>(opcional)</em></span><input id="fWa" type="tel" autocomplete="tel" placeholder="+34 …"></label>
-    </div>
-
-    <div class="pane" data-p="2">
-      <label class="fld"><span>¿Qué vendes y a quién?</span><input id="fVende" placeholder="Ej.: mentoría de nutrición" required></label>
-      <div class="fld" data-g="precio"><span>Precio de tu oferta principal</span>
-        <div class="opts">
-          <label><input type="radio" name="precio" value="Más de 2.000 €"><i>Más de 2.000 €</i></label>
-          <label><input type="radio" name="precio" value="500-2.000 €"><i>500-2.000 €</i></label>
-          <label><input type="radio" name="precio" value="Menos de 500 €"><i>Menos de 500 €</i></label>
-          <label><input type="radio" name="precio" value="Aún no vendo"><i>Aún no vendo</i></label>
-        </div>
-      </div>
-      <div class="fld" data-g="facturacion"><span>Facturación al mes</span>
-        <div class="opts">
-          <label><input type="radio" name="facturacion" value="Aún no facturo"><i>Aún no facturo</i></label>
-          <label><input type="radio" name="facturacion" value="Menos de 1.000 €"><i>Menos de 1.000 €</i></label>
-          <label><input type="radio" name="facturacion" value="1.000-5.000 €"><i>1.000-5.000 €</i></label>
-          <label><input type="radio" name="facturacion" value="5.000-10.000 €"><i>5.000-10.000 €</i></label>
-          <label><input type="radio" name="facturacion" value="Más de 10.000 €"><i>Más de 10.000 €</i></label>
-        </div>
-      </div>
-      <div class="fld" data-g="tiempo"><span>¿Cuánto llevas vendiendo?</span>
-        <div class="opts">
-          <label><input type="radio" name="tiempo" value="Aún no he empezado"><i>Aún no he empezado</i></label>
-          <label><input type="radio" name="tiempo" value="Menos de 6 meses"><i>Menos de 6 meses</i></label>
-          <label><input type="radio" name="tiempo" value="6-12 meses"><i>6-12 meses</i></label>
-          <label><input type="radio" name="tiempo" value="1-3 años"><i>1-3 años</i></label>
-          <label><input type="radio" name="tiempo" value="Más de 3 años"><i>Más de 3 años</i></label>
-        </div>
-      </div>
-      <div class="fld" data-g="seguidores"><span>Seguidores en tu red principal</span>
-        <div class="opts">
-          <label><input type="radio" name="seguidores" value="Menos de 1.000"><i>&lt; 1K</i></label>
-          <label><input type="radio" name="seguidores" value="1.000-10.000"><i>1K-10K</i></label>
-          <label><input type="radio" name="seguidores" value="10.000-30.000"><i>10K-30K</i></label>
-          <label><input type="radio" name="seguidores" value="Más de 30.000"><i>+30K</i></label>
-        </div>
-      </div>
-    </div>
-
-    <div class="pane" data-p="3">
-      <div class="fld" data-g="leads"><span>¿Cuántas conversaciones o clientes potenciales te escriben al mes?</span>
-        <div class="opts">
-          <label><input type="radio" name="leads" value="0-5"><i>0-5</i></label>
-          <label><input type="radio" name="leads" value="5-20"><i>5-20</i></label>
-          <label><input type="radio" name="leads" value="20-50"><i>20-50</i></label>
-          <label><input type="radio" name="leads" value="Más de 50"><i>Más de 50</i></label>
-        </div>
-      </div>
-      <div class="fld" data-g="probado"><span>¿Qué has probado ya? <em>(varias)</em></span>
-        <div class="opts">
-          <label><input type="checkbox" name="probado" value="Publicar a diario"><i>Publicar a diario</i></label>
-          <label><input type="checkbox" name="probado" value="Anuncios"><i>Anuncios</i></label>
-          <label><input type="checkbox" name="probado" value="Manychat o automatizaciones"><i>Manychat o automatizaciones</i></label>
-          <label><input type="checkbox" name="probado" value="Otra mentoría o curso"><i>Otra mentoría o curso</i></label>
-          <label><input type="checkbox" name="probado" value="Nada todavía"><i>Nada todavía</i></label>
-        </div>
-      </div>
-      <label class="fld"><span>¿Qué quieres conseguir en los próximos 90 días?</span><textarea id="fObj" rows="3" placeholder="Ej.: cerrar 5 clientes nuevos al mes" required></textarea></label>
-      <label class="fld"><span>¿Qué es lo que más te frena ahora mismo?</span><textarea id="fProb" rows="3" placeholder="Ej.: tengo visitas pero nadie me escribe…"></textarea></label>
-    </div>
-
-    <div class="pane" data-p="4">
-      <div class="fld" data-g="cuando"><span>¿Cuándo te gustaría empezar?</span>
-        <div class="opts">
-          <label><input type="radio" name="cuando" value="Ya"><i>Ya</i></label>
-          <label><input type="radio" name="cuando" value="Este mes"><i>Este mes</i></label>
-          <label><input type="radio" name="cuando" value="En 1-3 meses"><i>En 1-3 meses</i></label>
-          <label><input type="radio" name="cuando" value="Solo estoy mirando"><i>Solo estoy mirando</i></label>
-        </div>
-      </div>
-      <div class="fld" data-g="inversion"><span>Si encaja, ¿puedes invertir en una mentoría ahora?</span>
-        <div class="opts">
-          <label><input type="radio" name="inversion" value="Sí"><i>Sí</i></label>
-          <label><input type="radio" name="inversion" value="Necesito saber más"><i>Necesito saber más</i></label>
-          <label><input type="radio" name="inversion" value="Ahora no"><i>Ahora no</i></label>
-        </div>
-      </div>
-      <div class="fld" data-g="presupuesto"><span>¿Qué presupuesto tienes para invertir?</span>
-        <div class="opts">
-          <label><input type="radio" name="presupuesto" value="Menos de 1.000 €"><i>Menos de 1.000 €</i></label>
-          <label><input type="radio" name="presupuesto" value="1.000-1.500 €"><i>1.000-1.500 €</i></label>
-          <label><input type="radio" name="presupuesto" value="1.500-2.000 €"><i>1.500-2.000 €</i></label>
-        </div>
-      </div>
-      <div class="fld" data-g="origen"><span>¿Cómo has conocido a X?</span>
-        <div class="opts">
-          <label><input type="radio" name="origen" value="Instagram"><i>Instagram</i></label>
-          <label><input type="radio" name="origen" value="TikTok"><i>TikTok</i></label>
-          <label><input type="radio" name="origen" value="YouTube"><i>YouTube</i></label>
-          <label><input type="radio" name="origen" value="Me lo recomendaron"><i>Me lo recomendaron</i></label>
-          <label><input type="radio" name="origen" value="Otro"><i>Otro</i></label>
-        </div>
-      </div>
-      <label class="check"><input type="checkbox" id="fOk"><span>Acepto que X use estos datos solo para contestar a mi solicitud.</span></label>
-    </div>
-
-    <div class="pane done" data-p="5">
-      <span class="logo" aria-hidden="true"></span>
-      <h3 id="dTit">Recibido.</h3>
-      <p id="dTxt">Te escribo muy pronto.</p>
-      <div class="d-acts" id="dActs"></div>
-    </div>
-
-    <input class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-    <p class="f-err" id="fErr" role="alert"></p>
-    <div class="f-nav" id="fNav">
-      <button type="button" class="btn btn-ghost" id="fBack" style="visibility:hidden">Atrás</button>
-      <button type="button" class="btn" id="fNext">Siguiente <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+<section class="sec negro" id="aplicar"><div class="in">
+  <div class="cabeza"><h2 class="tit"><span class="peq">Cuéntame qué vendes y</span> <span class="gran "><i aria-hidden="true">Hablamos</i><i aria-hidden="true">Hablamos</i><i aria-hidden="true">Hablamos</i><b>Hablamos</b></span></h2><p class="sub">Son cinco bloques cortos, unos 3 minutos. Miro tu cuenta, te contesto por mensaje y, si encaja, hacemos una llamada.</p></div>
+  <form class="solicitud" id="form" novalidate>
+    <ol class="etapas" aria-label="Partes de la solicitud"><li data-e="1"><button type="button" disabled><b>Tu negocio</b><span></span></button></li><li data-e="2"><button type="button" disabled><b>Tus números</b><span></span></button></li><li data-e="3"><button type="button" disabled><b>Tu objetivo</b><span></span></button></li><li data-e="4"><button type="button" disabled><b>Encaje</b><span></span></button></li><li data-e="5"><button type="button" disabled><b>Contacto</b><span></span></button></li></ol>
+    <div class="campo">
+      <div class="avance"><span id="avTxt"></span><div><i></i><i></i><i></i><i></i><i></i></div></div>
+      <div class="hoja on" data-p="1"><h3 tabindex="-1">Empecemos por lo que vendes</h3><div class="preg"><label for="fVende" data-e="Falta este dato">¿Qué vendes y a quién?</label><input id="fVende" type="text" placeholder="Ej.: mentoría de nutrición para mujeres" ></div><fieldset class="preg" data-g="precio"><legend data-e="Elige una opción">¿Cuánto cuesta tu oferta principal?</legend><div class="op" style="--n:2"><label><input type="radio" name="precio" value="Aún no vendo">Aún no vendo</label><label><input type="radio" name="precio" value="Menos de 500 €">Menos de 500 €</label><label><input type="radio" name="precio" value="500-2.000 €">500-2.000 €</label><label><input type="radio" name="precio" value="Más de 2.000 €">Más de 2.000 €</label></div></fieldset><fieldset class="preg" data-g="tiempo"><legend data-e="Elige una opción">¿Cuánto tiempo llevas vendiendo?</legend><div class="op" style="--n:2"><label><input type="radio" name="tiempo" value="Aún no he empezado">Aún no he empezado</label><label><input type="radio" name="tiempo" value="Menos de 6 meses">Menos de 6 meses</label><label><input type="radio" name="tiempo" value="6-12 meses">6-12 meses</label><label><input type="radio" name="tiempo" value="1-3 años">1-3 años</label><label><input type="radio" name="tiempo" value="Más de 3 años">Más de 3 años</label></div></fieldset></div><div class="hoja" data-p="2"><h3 tabindex="-1">Cómo estás ahora mismo</h3><fieldset class="preg" data-g="facturacion"><legend data-e="Elige una opción">¿Cuánto facturas al mes?</legend><div class="op" style="--n:2"><label><input type="radio" name="facturacion" value="Aún no facturo">Aún no facturo</label><label><input type="radio" name="facturacion" value="Menos de 1.000 €">Menos de 1.000 €</label><label><input type="radio" name="facturacion" value="1.000-5.000 €">1.000-5.000 €</label><label><input type="radio" name="facturacion" value="5.000-10.000 €">5.000-10.000 €</label><label><input type="radio" name="facturacion" value="Más de 10.000 €">Más de 10.000 €</label></div></fieldset><fieldset class="preg" data-g="seguidores"><legend data-e="Elige una opción">¿Cuántos seguidores tienes en tu red principal?</legend><div class="op" style="--n:2"><label><input type="radio" name="seguidores" value="Menos de 1.000">Menos de 1.000</label><label><input type="radio" name="seguidores" value="1.000-10.000">1.000-10.000</label><label><input type="radio" name="seguidores" value="10.000-30.000">10.000-30.000</label><label><input type="radio" name="seguidores" value="Más de 30.000">Más de 30.000</label></div></fieldset><fieldset class="preg" data-g="leads"><legend data-e="Elige una opción">¿Cuántas personas interesadas te escriben al mes?</legend><div class="op" style="--n:4"><label><input type="radio" name="leads" value="0-5">0-5</label><label><input type="radio" name="leads" value="5-20">5-20</label><label><input type="radio" name="leads" value="20-50">20-50</label><label><input type="radio" name="leads" value="Más de 50">Más de 50</label></div></fieldset></div><div class="hoja" data-p="3"><h3 tabindex="-1">A dónde quieres llegar</h3><div class="preg"><label for="fObj" data-e="Falta este dato">¿Qué quieres conseguir en los próximos 90 días?</label><textarea id="fObj" rows="3" placeholder="Ej.: cerrar 5 clientes nuevos al mes"></textarea></div><div class="preg"><label for="fProb" data-e="Falta este dato">¿Qué es lo que más te frena? <em>(opcional)</em></label><textarea id="fProb" rows="3" placeholder="Ej.: tengo visitas, pero nadie me escribe"></textarea></div><fieldset class="preg" data-g="probado"><legend data-e="Elige una opción">¿Qué has probado ya? <em>(opcional, puedes marcar varias)</em></legend><div class="op una" style="--n:2"><label><input type="checkbox" name="probado" value="Publicar a diario">Publicar a diario</label><label><input type="checkbox" name="probado" value="Anuncios">Anuncios</label><label><input type="checkbox" name="probado" value="Manychat o automatizaciones">Manychat o automatizaciones</label><label><input type="checkbox" name="probado" value="Otra mentoría o curso">Otra mentoría o curso</label><label><input type="checkbox" name="probado" value="Nada todavía">Nada todavía</label></div></fieldset></div><div class="hoja" data-p="4"><h3 tabindex="-1">Para saber si es buen momento</h3><fieldset class="preg" data-g="cuando"><legend data-e="Elige una opción">¿Cuándo te gustaría empezar?</legend><div class="op" style="--n:2"><label><input type="radio" name="cuando" value="Ya">Ya</label><label><input type="radio" name="cuando" value="Este mes">Este mes</label><label><input type="radio" name="cuando" value="En 1-3 meses">En 1-3 meses</label><label><input type="radio" name="cuando" value="Solo estoy mirando">Solo estoy mirando</label></div></fieldset><fieldset class="preg" data-g="inversion"><legend data-e="Elige una opción">Si encaja, ¿puedes invertir en una mentoría ahora?</legend><div class="op" style="--n:3"><label><input type="radio" name="inversion" value="Sí">Sí</label><label><input type="radio" name="inversion" value="Necesito saber más">Necesito saber más</label><label><input type="radio" name="inversion" value="Ahora no">Ahora no</label></div></fieldset><fieldset class="preg" data-g="presupuesto"><legend data-e="Elige una opción">¿Con qué presupuesto cuentas?</legend><div class="op" style="--n:3"><label><input type="radio" name="presupuesto" value="Menos de 1.000 €">Menos de 1.000 €</label><label><input type="radio" name="presupuesto" value="1.000-1.500 €">1.000-1.500 €</label><label><input type="radio" name="presupuesto" value="1.500-2.000 €">1.500-2.000 €</label></div></fieldset></div><div class="hoja" data-p="5"><h3 tabindex="-1">¿Dónde te contesto?</h3><div class="par"><div class="preg"><label for="fNom" data-e="Falta este dato">Nombre</label><input id="fNom" type="text" placeholder="Tu nombre" autocomplete="name"></div><div class="preg"><label for="fMail" data-e="Escribe un correo válido">Correo</label><input id="fMail" type="email" placeholder="tu@correo.com" autocomplete="email"></div><div class="preg"><label for="fUser" data-e="Falta este dato">Tu cuenta principal</label><input id="fUser" type="text" placeholder="@tucuenta" autocapitalize="off" autocomplete="off"></div><div class="preg"><label for="fWa" data-e="Falta este dato">WhatsApp <em>(opcional)</em></label><input id="fWa" type="tel" placeholder="+34 …" autocomplete="tel"></div></div><fieldset class="preg" data-g="redes"><legend data-e="Elige una opción">¿En qué redes publicas? <em>(puedes marcar varias)</em></legend><div class="op" style="--n:4"><label><input type="checkbox" name="redes" value="Instagram">Instagram</label><label><input type="checkbox" name="redes" value="TikTok">TikTok</label><label><input type="checkbox" name="redes" value="YouTube">YouTube</label><label><input type="checkbox" name="redes" value="Otras">Otras</label></div></fieldset><fieldset class="preg" data-g="origen"><legend data-e="Elige una opción">¿Cómo has conocido a X?</legend><div class="op" style="--n:2"><label><input type="radio" name="origen" value="Instagram">Instagram</label><label><input type="radio" name="origen" value="TikTok">TikTok</label><label><input type="radio" name="origen" value="YouTube">YouTube</label><label><input type="radio" name="origen" value="Me lo recomendaron">Me lo recomendaron</label><label><input type="radio" name="origen" value="Otro">Otro</label></div></fieldset><label class="acepto"><input type="checkbox" id="fOk"><span>Acepto que X use estos datos solo para contestar a mi solicitud.</span></label></div>
+      <div class="hoja lista" data-p="6"><h3 tabindex="-1" id="dTit">Recibido</h3><p id="dTxt"></p><div class="accion" id="dActs"></div></div>
+      <input class="trampa" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <p class="error" id="fErr" role="alert"></p>
+      <div class="pasa" id="fNav"><button type="button" class="enl" id="fBack">Atrás</button><button type="submit" class="btn" id="fNext">Siguiente</button></div>
     </div>
   </form>
-  </div>
-</section>
+</div></section>
 </main>
 
-<!-- ============ PIE · blanco ============ -->
-<footer class="foot claro">
-  <div class="wrap">
-    <div class="foot-top">
-      <a href="#top" class="brand" data-link aria-label="Volver arriba"><span></span></a>
-      <div class="soc" id="soc"></div>
-    </div>
-    <p class="word" aria-hidden="true"><span class="eco charol"><b>Embudo Fantasma</b></span></p>
-    <div class="foot-bot">
-      <p>© <span id="yr"></span> X · Personaje creado con IA.</p>
-      <p>Los resultados dependen de cada negocio. No se prometen ingresos.</p>
-    </div>
-  </div>
-</footer>
-
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
-<script src="app.js?v=2912"></script>
+<footer class="pie"><div class="in"><div class="soc"><a href="https://instagram.com/ex.mkt" target="_blank" rel="noopener" aria-label="Instagram de X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 8.2A3.2 3.2 0 1 1 12 8.8a3.2 3.2 0 0 1 0 6.4zM17.3 5.5a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4zM21.9 7.6c-.1-1.6-.4-3-1.6-4.2-1.2-1.2-2.6-1.5-4.2-1.6C14.5 1.7 9.5 1.7 7.9 1.8 6.3 1.9 4.9 2.2 3.7 3.4 2.5 4.6 2.2 6 2.1 7.6 2 9.2 2 14.8 2.1 16.4c.1 1.6.4 3 1.6 4.2 1.2 1.2 2.6 1.5 4.2 1.6 1.6.1 6.6.1 8.2 0 1.6-.1 3-.4 4.2-1.6 1.2-1.2 1.5-2.6 1.6-4.2.1-1.6.1-7.2 0-8.8zM19.8 18.6c-.3.9-1 1.5-1.9 1.9-1.3.5-4.4.4-5.9.4s-4.6.1-5.9-.4c-.9-.3-1.5-1-1.9-1.9-.5-1.3-.4-4.4-.4-5.9s-.1-4.6.4-5.9c.3-.9 1-1.5 1.9-1.9C7.4 4.4 10.5 4.5 12 4.5s4.6-.1 5.9.4c.9.3 1.5 1 1.9 1.9.5 1.3.4 4.4.4 5.9s.1 4.6-.4 5.9z"/></svg></a><a href="https://www.tiktok.com/@ex.mkt" target="_blank" rel="noopener" aria-label="TikTok de X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.6 2h-3.4v13.4a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1V9.1a6.3 6.3 0 1 0 5.4 6.3V8.6a8 8 0 0 0 4.4 1.3V6.5a4.5 4.5 0 0 1-4.4-4.5z"/></svg></a><a href="https://www.youtube.com/@exmkt" target="_blank" rel="noopener" aria-label="YouTube de X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.8 15.1V8.9l5.8 3.1-5.8 3.1z"/></svg></a></div><p>© <span id="yr">2026</span> X. Personaje creado con IA.</p><p>Los resultados dependen de cada negocio. No se prometen ingresos.</p></div></footer>
+<script src="app.js?v=2912c" defer></script>
 </body>
 </html>
