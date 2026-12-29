@@ -8,11 +8,6 @@ const CONFIG = {
   correo:     '',   // ej.: 'hola@tudominio.com'
   calendario: '',   // enlace de Cal.com o Calendly, si un día se usa
   precio:     '',   // ej.: '990 € (solo 3 plazas)'. Vacío = "se habla en la llamada"
-  reto: {
-    inicio: '2026-12-21',   // Día 1 del reto (lunes)
-    seguidores: 82, conversaciones: 0, llamadas: 0,  // poner los números reales cada sábado
-    actualizado: 'domingo 27/12',// ej.: 'sábado 26/12'
-  },
   // Formulario: tabla "solicitudes_x" de Supabase (ver servidor/solicitudes_x.sql).
   // Si falla, el formulario ofrece mandar la solicitud por mensaje de Instagram. La clave es pública: solo permite AÑADIR.
   supabase: { url: 'https://hzefjsmmzxrekptjirnr.supabase.co', key: 'sb_publishable_33kG-hHuvvBchTkt0Nepxg_enr9vJbV' },
@@ -50,31 +45,6 @@ const ICON = {
   }
 })();
 
-/* ---------- reto: día que toca y números ---------- */
-const reto = (() => {
-  const R = CONFIG.reto, [y, m, d] = R.inicio.split('-').map(Number);
-  const ini = new Date(y, m - 1, d), hoy = new Date(); hoy.setHours(0, 0, 0, 0);
-  const dia = Math.floor((hoy - ini) / 864e5) + 1;
-  const fecha = ini.toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long' });
-  let n = 0, txt, chip;
-  if (dia < 1) { const f = 1 - dia; txt = `Empieza el ${fecha} · ${f === 1 ? 'falta 1 día' : `faltan ${f} días`}`; chip = `Reto 0 → 90 · empieza el ${d}/${m}`; }
-  else if (dia <= 90) { n = dia; txt = `En marcha desde el ${fecha}`; chip = `Reto en directo · Día ${dia}/90`; }
-  else { n = 90; txt = 'Reto completado. Mira los números en Instagram.'; chip = 'Reto 0 → 90 completado'; }
-  $('#cntTxt').textContent = txt; $('#retoChip').textContent = chip;
-  if (R.actualizado) $('#statNote').textContent = `Seguidores de Instagram, TikTok y YouTube juntos, a ${R.actualizado}.`;
-  else if (!R.seguidores && !R.conversaciones && !R.llamadas) $('#statNote').textContent = 'Punto de partida: cuenta nueva. Los números se actualizan cada sábado.';
-  return { n };
-})();
-const cuenta = (el, to, dur = 1.6) => {
-  if (!HAS_GSAP || REDUCE) { el.textContent = to.toLocaleString('es-ES'); return; }
-  const o = { v: 0 }; gsap.to(o, { v: to, duration: dur, ease: 'power3.out', onUpdate: () => el.textContent = Math.round(o.v).toLocaleString('es-ES') });
-};
-new IntersectionObserver(([e], io) => {
-  if (!e.isIntersecting) return; io.disconnect();
-  cuenta($('#cntDia'), reto.n); $('#cntBar').style.width = (reto.n / 90 * 100) + '%';
-  $$('.stat .val').forEach(v => cuenta(v, +CONFIG.reto[v.dataset.k] || 0));
-}, { threshold: .35 }).observe($('.reto-grid'));
-
 /* ---------- preguntas ---------- */
 $$('.q button').forEach(b => b.addEventListener('click', () => {
   const q = b.parentElement, o = q.classList.contains('open');
@@ -98,9 +68,9 @@ if (window.Lenis && !REDUCE) {
   else { const raf = t => { lenis.raf(t); requestAnimationFrame(raf); }; requestAnimationFrame(raf); }
 }
 const irA = sel => {
-  document.body.classList.remove('menu-open'); $('#burger').setAttribute('aria-expanded', 'false'); lenis && lenis.start();
+  document.body.classList.remove('menu-open'); $('#burger').setAttribute('aria-expanded', 'false'); lenis && lenis.start(); temaMenu();
   const el = sel === '#top' ? 0 : $(sel); if (el === null) return;
-  lenis ? lenis.scrollTo(el, { offset: sel === '#top' ? 0 : -40, duration: 1.4 }) : (el === 0 ? scrollTo({ top: 0, behavior: 'smooth' }) : el.scrollIntoView({ behavior: 'smooth' }));
+  lenis ? lenis.scrollTo(el, { offset: 0, duration: 1.4 }) : (el === 0 ? scrollTo({ top: 0, behavior: 'smooth' }) : el.scrollIntoView({ behavior: 'smooth' }));
 };
 $$('[data-link]').forEach(a => a.addEventListener('click', e => { const h = a.getAttribute('href'); if (h && h.startsWith('#')) { e.preventDefault(); irA(h); } }));
 
@@ -114,12 +84,23 @@ const onScroll = y => {
 };
 lenis ? lenis.on('scroll', ({ scroll }) => onScroll(scroll)) : addEventListener('scroll', () => onScroll(scrollY), { passive: true });
 
-/* ---------- luces que siguen al ratón (solo ordenador) ---------- */
-if (matchMedia('(hover:hover)').matches && !REDUCE) {
-  const hero = $('#hero'), img = $('#heroImg');
-  hero.addEventListener('pointermove', e => { const r = img.getBoundingClientRect(); img.style.setProperty('--lx', (e.clientX - r.left) + 'px'); img.style.setProperty('--ly', (e.clientY - r.top) + 'px'); });
-  $$('.step').forEach(c => c.addEventListener('pointermove', e => { const r = c.getBoundingClientRect(); c.style.setProperty('--mx', (e.clientX - r.left) + 'px'); c.style.setProperty('--my', (e.clientY - r.top) + 'px'); }));
-}
+/* ---------- eco: tres contornos finos por debajo de la palabra gigante ---------- */
+$$('.eco').forEach(e => {
+  const t = e.querySelector('b').textContent;
+  [.24, .45, .72].forEach((o, i) => { const c = document.createElement('i'); c.textContent = t; c.setAttribute('aria-hidden', 'true'); c.style.cssText = `--k:${3 - i};--o:${o}`; e.prepend(c); });
+});
+const ecoIO = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { ecoIO.unobserve(e.target); setTimeout(() => e.target.classList.add('on'), 350); } }), { threshold: .3 });
+$$('.eco').forEach(e => ecoIO.observe(e));
+
+/* ---------- el menú toma el color de la sección que tiene debajo ---------- */
+const temas = $$('main > section, .foot');
+const temaMenu = () => {
+  const s = temas.find(x => { const r = x.getBoundingClientRect(); return r.top <= 38 && r.bottom > 38; });
+  const claro = document.body.classList.contains('menu-open') || !s || s.classList.contains('claro');
+  $('#nav').classList.toggle('claro', claro); $('#nav').classList.toggle('oscuro', !claro);
+};
+addEventListener('scroll', temaMenu, { passive: true }); temaMenu();
+$('#burger').addEventListener('click', temaMenu);
 
 /* ---------- texto del problema palabra a palabra ---------- */
 const man = $('#manif');
@@ -128,15 +109,15 @@ man.innerHTML = man.textContent.trim().split(/\s+/).map(w => `<span class="w">${
 /* ---------- animaciones ---------- */
 if (HAS_GSAP && !REDUCE) {
   gsap.registerPlugin(ScrollTrigger);
-  gsap.to('.h-title .line > span', { y: 0, yPercent: 0, duration: 1.3, ease: 'expo.out', stagger: .1, delay: .15 });
-  gsap.fromTo('#heroImg img', { scale: 1.12, opacity: 0 }, { scale: 1, opacity: 1, duration: 2.2, ease: 'expo.out' });
-  gsap.to('.hero .rv', { opacity: 1, y: 0, duration: 1.1, ease: 'expo.out', stagger: .1, delay: .45 });
-  ScrollTrigger.batch('main > section:not(.hero) .rv', { start: 'top 90%', once: true, onEnter: b => gsap.to(b, { opacity: 1, y: 0, duration: 1.1, ease: 'expo.out', stagger: .08 }) });
-  gsap.to('#heroImg', { yPercent: 14, opacity: .35, ease: 'none', scrollTrigger: { trigger: '#hero', start: 'top top', end: 'bottom top', scrub: true } });
-  gsap.to('.hero-txt', { yPercent: -12, ease: 'none', scrollTrigger: { trigger: '#hero', start: 'top top', end: 'bottom top', scrub: true } });
-  gsap.to('.manifest .w', { opacity: 1, stagger: .05, ease: 'none', scrollTrigger: { trigger: '#manif', start: 'top 82%', end: 'bottom 50%', scrub: true } });
-  gsap.from('.m-img img', { scale: 1.15, ease: 'none', scrollTrigger: { trigger: '.m-img', start: 'top bottom', end: 'bottom top', scrub: true } });
-  gsap.from('.word', { yPercent: 50, opacity: 0, ease: 'none', scrollTrigger: { trigger: '.foot', start: 'top bottom', end: 'bottom bottom', scrub: true } });
+  gsap.to('.hero .rv', { opacity: 1, y: 0, duration: 1.1, ease: 'expo.out', stagger: .1, delay: .1 });
+  gsap.from('.hero .px', { yPercent: 7, opacity: 0, duration: 1.3, ease: 'expo.out' });
+  gsap.from('.hero .equis', { scale: .82, opacity: 0, duration: 1.5, ease: 'expo.out', delay: .1 });
+  ScrollTrigger.batch('main > section:not(.hero) .rv', { start: 'top 90%', once: true, onEnter: b => gsap.to(b, { opacity: 1, y: 0, duration: 1, ease: 'expo.out', stagger: .07 }) });
+  $$('.escena').forEach(e => {
+    e.querySelectorAll('.aro path').forEach(p => { const l = p.getTotalLength(); gsap.fromTo(p, { strokeDasharray: l, strokeDashoffset: l }, { strokeDashoffset: 0, duration: 1.6, ease: 'power2.inOut', scrollTrigger: { trigger: e, start: 'top 75%', once: true } }); });
+    gsap.to(e.querySelector('.equis'), { yPercent: -9, ease: 'none', scrollTrigger: { trigger: e, start: 'top top', end: 'bottom top', scrub: true } });
+  });
+  gsap.to('.manifest .w', { opacity: 1, stagger: .05, ease: 'none', scrollTrigger: { trigger: '#manif', start: 'top 80%', end: 'bottom 55%', scrub: true } });
   addEventListener('load', () => ScrollTrigger.refresh());
 } else {
   $$('.manifest .w').forEach(w => w.style.opacity = 1);
