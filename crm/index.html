@@ -433,6 +433,13 @@ main .hero,main .xhero{margin-bottom:46px;box-shadow:0 9px 0 -1.5px #f4f4f5,0 9p
 .dosc{margin-bottom:18px;align-items:start}.dh{display:grid;grid-template-columns:74px minmax(0,1fr);gap:12px;width:100%;background:none;border:0;border-top:1px solid var(--line);padding:12px 0;cursor:pointer;text-align:left;color:#0a0a0a;font:inherit}.dh:hover b{text-decoration:underline;text-underline-offset:3px}
 @media(max-width:1180px){.carps{grid-template-columns:1fr 1fr}}
 @media(max-width:900px){.almes{grid-template-columns:1fr;gap:7px}.dn,.dia.pas.vac{display:none}.dia{min-height:0;display:grid;grid-template-columns:62px minmax(0,1fr);align-items:start}.nd{flex-wrap:wrap;gap:3px 6px}.nd i{display:block;width:100%;font:600 12px Inter;color:#55585e}.jor{grid-template-columns:minmax(0,1fr)}.jor>header{display:flex;justify-content:space-between;align-items:baseline;padding:12px 16px}.jc{padding:16px}.vp{grid-template-columns:minmax(0,1fr);gap:16px}.vpd{width:min(210px,60vw);margin:0 auto}.carps{grid-template-columns:1fr}.enl{flex-direction:column}.enl .btn{justify-content:center}.vpt .como{grid-template-columns:1fr 1fr}.cosa.fija .ct{flex:1 1 210px}.cosa.fija{flex-wrap:wrap}.pc{padding-left:20px}.jor{scroll-margin-top:76px}}
+.gtabs{background:none;border:0;border-bottom:1.5px solid #d5d7db;border-radius:0;padding:0;gap:26px;width:100%;margin-bottom:26px;scrollbar-width:none}.gtabs::-webkit-scrollbar{display:none}
+.gtabs .tab{padding:6px 0 12px;border-radius:0;font-size:15px;font-weight:600;color:#6a6d73;position:relative}.gtabs .tab:hover{color:#0a0a0a;background:none}
+.gtabs .tab.on{background:none;color:#0a0a0a}.gtabs .tab.on::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:#0a0a0a}
+.count.nuevo{background:#fff!important;color:#0a0a0a!important;font-weight:700}.gtabs .count.nuevo{background:#0a0a0a!important;color:#fff!important;font-size:11px;padding:1px 7px;border-radius:7px}
+#side>.nav{font-size:15px;padding-top:12px;padding-bottom:12px}#side>.nav.cli{font-size:13px;padding-top:7px;padding-bottom:7px}
+@media(max-width:900px){.gtabs{gap:20px;margin-bottom:20px}#side>.nav{font-size:14px;padding:9px 11px}#side>.nav.cli{padding:9px 11px}}
+@media(max-width:520px){#side>.nav:not(.cli)>svg{display:none}}
 </style>
 </head>
 <body>
@@ -610,7 +617,24 @@ function modal(html, onMount){
   ov.addEventListener('mousedown', e=>{ if(e.target===ov) ov.remove(); });
   document.body.appendChild(ov); onMount?.(ov, ()=>ov.remove()); return ov;
 }
-function pagina(html){ $('#main').innerHTML=`<div class="page">${html}</div>`; window.scrollTo({top:0}); }
+function pagina(html){ $('#main').innerHTML=`<div class="page">${pestanas()}${html}</div>`; $('#main').querySelectorAll('[data-pt]').forEach(b=>b.onclick=()=>abrirVista(b.dataset.pt)); veActiva($('#main').querySelector('.gtabs')); window.scrollTo({top:0}); }
+/* El menú tiene pocas entradas y cada una reúne lo que va junto: [clave, icono, nombre, [[vista, pestaña]…]] */
+const G_CLIENTE = c => [['inicio','home','Inicio',[['c_inicio','Inicio']]],
+  ['plan','cal','Plan',[['c_calendario','Calendario'],['c_proceso','Proceso'],['c_ruta','Tu ruta']]],
+  ['videos','video','Vídeos',[['c_guiones','Guiones'],['c_videos','Tus vídeos'],['c_revisiones','Revisiones']]],
+  ['material','upload','Material',[['c_material','Tu material']]],
+  esMentoria(c)?['aprende','play','Aprende',[['c_guia','Cómo trabajamos'],['c_aprende','Lecciones'],['c_mapa','Tu mapa']]]:['aprende','play','Aprende',[['c_guia','Cómo trabajamos']]]];
+const G_EQUIPO = () => [['inicio','home','Inicio',[['inicio','Hoy'],['calendario','Tareas del mes']]],
+  ['clientes','users','Clientes',[['clientes','Clientes']]],
+  ['ventas','spark','Ventas',[['leads','Interesados'],['prospeccion','Mensajes y números'],...(st.esSocio?[['nivel','Dinero']]:[])]],
+  ['contenido','rocket','Contenido de X',[['contenido','Contenido de X']]],
+  ['ajustes','gear','Ajustes',[...(st.esSocio?[['equipo','Personas y accesos']]:[]),['guia','Cómo funciona']]]];
+const grupos = () => st.esEquipo ? G_EQUIPO() : G_CLIENTE(st.miCliente), grupoDe = v => grupos().find(g=>g[3].some(p=>p[0]===v));
+const avisosDe = v => v==='c_revisiones' ? st.porVer||0 : v==='leads' ? st.segHoy||0 : 0, globo = n => n?`<span class="count nuevo">${n}</span>`:'';
+function pestanas(){ const g=grupoDe(st.vista); if(!g||g[3].length<2||(st.vista==='clientes')) return ''; return `<div class="tabs gtabs" role="tablist" aria-label="${g[2]}">${g[3].map(([v,t])=>`<button class="tab ${st.vista===v?'on':''}" role="tab" aria-selected="${st.vista===v}" data-pt="${v}">${t}${globo(avisosDe(v))}</button>`).join('')}</div>`; }
+function abrirVista(v){ st.tipoG=st.semG=st.apG=st.redG=st.semP=st.diaP=st.mesP=null; if(st.esEquipo){ st.cliente=null; ir(v); } else irC(v); }
+function veActiva(c){ const on=c?.querySelector('.on'); if(on&&innerWidth<901) c.scrollLeft=on.offsetLeft-60; }
+const navGrupo = ([,ic,t,P]) => `<button class="nav ${P.some(p=>p[0]===st.vista)&&!st.cliente?'on':''}" data-v="${P[0][0]}">${I[ic]}<span>${t}</span>${P[0][0]==='clientes'?`<span class="count">${st.clientes.filter(c=>c.activo).length}</span>`:globo(P.reduce((a,p)=>a+avisosDe(p[0]),0))}</button>`;
 
 /* ================= claves de acceso ================= */
 const DOMINIO = 'usuarios.x-crm.app';
@@ -735,30 +759,15 @@ async function contarSeguimientos(){
 /* ================= menú equipo ================= */
 function menuEquipo(){
   const act = st.clientes.filter(c=>c.activo);
-  const n = (v,icon,txt,extra='') => `<button class="nav ${st.vista===v && !(v==='clientes'&&st.cliente)?'on':''}" data-v="${v}">${icon}<span>${txt}</span>${extra}</button>`;
   $('#side').innerHTML = `
     <div class="brand"><img src="logo.svg" alt=""><b>Panel</b></div>
-    <div class="sec">General</div>
-    ${n('inicio',I.home,'Inicio')}
-    ${n('calendario',I.cal,'Calendario')}
-    ${n('guia',I.spark,'Cómo funciona')}
-    <div class="sec">Clientes</div>
-    ${n('clientes',I.users,'Todos los clientes',`<span class="count">${act.length}</span>`)}
-    ${act.map(c=>`<button class="nav cli ${st.cliente===c.id?'on':''}" data-c="${c.id}"><span class="dot"></span><span>${esc(c.nombre)}</span></button>`).join('')}
-    ${st.esSocio?`<button class="nav cli" id="navNuevo" style="color:var(--blue2)">${I.plus.replace('<svg','<svg style="width:14px;height:14px"')}<span>Nuevo cliente</span></button>`:''}
-    <div class="sec">Conseguir clientes</div>
-    ${n('leads',I.spark,'Interesados',st.segHoy?`<span class="count" style="background:#fff;color:#0a0a0a">${st.segHoy}</span>`:'')}
-    ${n('prospeccion',I.list,'Mensajes y números')}
-    <div class="sec">Tu marca</div>
-    ${n('contenido',I.rocket,'Contenido de X')}
-    ${st.esSocio?n('nivel',I.chart,'Dinero'):''}
-    ${st.esSocio?`<div class="sec">Ajustes</div>${n('equipo',I.gear,'Personas y accesos')}`:''}
+    ${G_EQUIPO().map(g=>navGrupo(g)+(g[0]!=='clientes'?'':act.map(c=>`<button class="nav cli ${st.cliente===c.id?'on':''}" data-c="${c.id}"><span class="dot"></span><span>${esc(c.nombre)}</span></button>`).join('')+(st.esSocio?`<button class="nav cli" id="navNuevo" style="color:var(--blue2)">${I.plus.replace('<svg','<svg style="width:14px;height:14px"')}<span>Nuevo cliente</span></button>`:''))).join('')}
     <div class="me" style="margin-top:22px"><div class="av">${ini(st.perfil)}</div><div><div class="nm">${esc(st.perfil.nombre||st.perfil.email)}</div><div class="rl">${ROLES[st.perfil.rol]} · X</div></div><button title="Salir" onclick="salir()">${I.out.replace('<svg','<svg width="17" height="17"')}</button></div>`;
-  $('#side').querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{ st.cliente=null; ir(b.dataset.v); });
+  $('#side').querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>abrirVista(b.dataset.v));
   $('#side').querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>abrirCliente(b.dataset.c));
   $('#navNuevo')?.addEventListener('click', ()=>editarCliente({}));
 }
-function abrirCliente(id, tab='videos'){ st.cliente=id; st.semP=st.diaP=st.mesP=st.semG=st.tipoG=st.apG=st.redG=null; st.tabCliente=tab; ir('clientes'); }
+function abrirCliente(id, tab="calendario"){ st.cliente=id; st.semP=st.diaP=st.mesP=st.semG=st.tipoG=st.apG=st.redG=null; st.tabCliente=tab; ir('clientes'); }
 async function ir(v){
   if(!st.esSocio && ['nivel','equipo'].includes(v)) v='inicio';
   st.vista=v; menuEquipo();
@@ -875,6 +884,7 @@ async function vInicio(){
   const { data:lds } = await sb.from('leads').select('*');
   const T=tareas||[], V=vids||[], LH=(lds||[]).filter(l=>abierto(l)&&l.seguimiento&&l.seguimiento<=hoyISO);
   st.segHoy=LH.length; menuEquipo();
+  const web=(lds||[]).filter(l=>l.origen==='web'&&l.etapa==='nuevo');
   const semana = T.filter(t=>t.semana===semHoy);
   const mias = semana.filter(t=>t.asignado===st.user.id && t.estado!=='hecho');
   const libres = T.filter(t=>t.estado==='libre' && t.semana<=semHoy+1);
@@ -892,6 +902,7 @@ async function vInicio(){
       <p>Lo que hay hoy entre manos, por orden.</p>
       <div class="chips"><span class="chip"><span class="d"></span>${st.clientes.filter(c=>c.activo).length} clientes activos</span><span class="chip">${(lds||[]).filter(abierto).length} interesados abiertos</span>${st.esSocio?`<span class="chip">${eur(met?.facturacion||0)} cobrados en ${MESES[hoy.getMonth()]}</span>`:''}</div>
     </div>
+    ${web.length?`<div class="card aviso"><div><h3>${web.length===1?'Una solicitud nueva de la web':`${web.length} solicitudes nuevas de la web`}</h3><p>${esc(web.slice(0,3).map(l=>l.nombre).join(', '))}${web.length>3?' y más':''}. Mira su cuenta y escríbele.</p></div><button class="btn" data-go="leads">Verlas</button></div>`:''}
     <div class="grid g4" style="margin-bottom:18px">
       ${[['kC',I.edit,vCambios.length,'Vídeos con cambios por hacer'],['kG',I.upload,GR.length,'Grabaciones por editar'],['kE',I.video,VL.filter(v=>v.estado==='en_revision').length,'Vídeos que tiene que ver el cliente'],['kL',I.spark,LH.length,'Personas a las que escribir hoy']].map(([k,i,n,l])=>`<div class="card kpi click" id="${k}"><div class="ic">${i}</div><div class="v">${n}</div><div class="l">${l}</div></div>`).join('')}
     </div>
@@ -925,7 +936,7 @@ function vGuia(){
     <div class="grid g2"><div class="card guia"><h3 class="blk">El camino de un vídeo</h3><div class="list" style="margin-top:8px">
       ${fila(1,'Guion','Se guarda en su apartado (redes, formación, web…), su red, su tipo de vídeo y su semana.')}${fila(2,'Subido','El cliente se graba, elige de qué guion es y sube el archivo.')}${fila(3,'En edición','Se guarda una copia de lo grabado fuera del CRM y se edita.')}${fila(4,'Editado',`Pasa a Revisiones. El cliente lo acepta o pide un cambio en el segundo exacto, hasta ${MARGEN_H} horas antes de la salida. Con cambios, vuelve a edición.`)}${fila(5,'Publicado','Aceptado o sin respuesta, sale a su hora.')}${fila(6,'Limpieza',`A los ${DIAS_BORRAR} días de publicarse se borra del CRM para no llenarlo. La copia de lo grabado se queda fuera.`)}</div></div>
     <div class="card guia"><h3 class="blk">Para qué es cada parte</h3><div class="list" style="margin-top:8px">
-      ${sec('inicio','Inicio','Lo que hay que hacer hoy. Empieza siempre por aquí.')}${sec('clientes','Clientes','De mentoría o de sistema completo. Cada uno con sus vídeos, guiones, calendario, proceso (historias y publicaciones), material de Drive, ruta y acceso. «Tareas internas» solo la ves tú.')}${sec('leads','Interesados','Gente que aún no ha comprado: qué le dijiste y cuándo volver a escribirle.')}${sec('prospeccion','Mensajes y números','Cuántos mensajes mandas y cuántos acaban en llamada y en venta.')}${sec('contenido','Contenido de X','Los vídeos de tu marca, no los de tus clientes.')}${sec('calendario','Calendario','Todas las tareas del mes, por semanas.')}${st.esSocio?sec('nivel','Dinero','Lo que cobras cada mes.')+sec('equipo','Personas y accesos','Dar o quitar la entrada a un cliente o a alguien que trabaje contigo.'):''}</div></div></div>`);
+      ${sec('inicio','Inicio','Lo que hay que hacer hoy y las tareas del mes. Empieza siempre por aquí.')}${sec('clientes','Clientes','De mentoría o de sistema completo. Cada uno con los mismos apartados que ve él: Plan, Vídeos y Material. «Solo para ti» no lo ve el cliente.')}${sec('leads','Interesados','Gente que aún no ha comprado: qué le dijiste y cuándo volver a escribirle.')}${sec('prospeccion','Mensajes y números','Cuántos mensajes mandas y cuántos acaban en llamada y en venta.')}${sec('contenido','Contenido de X','Los vídeos de tu marca, no los de tus clientes.')}${st.esSocio?sec('nivel','Dinero','Lo que cobras cada mes.')+sec('equipo','Personas y accesos','Dar o quitar la entrada a un cliente o a alguien que trabaje contigo.'):''}</div></div></div>`);
   $('#main').querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{ st.cliente=null; ir(b.dataset.go); });
 }
 function tarjetasClientes(T, V){
@@ -1067,7 +1078,7 @@ async function vClienteDetalle(){
         ${st.esSocio?`<button class="btn ghost" id="bEditC">${I.edit} Editar</button>`:''}
       </div>
     </div>
-    <div class="tabs">${[['videos',I.video,'Vídeos'],['revisiones',I.check,'Revisiones'],['guiones',I.edit,'Guiones'],['calendario',I.cal,'Calendario'],['proceso',I.list,'Proceso'],['material',I.upload,'Material'],['ruta',I.check,'Su ruta'],['tareas',I.list,'Tareas internas'],...(st.esSocio?[['acceso',I.key,'Acceso del cliente']]:[])].map(([k,i,v])=>`<button class="tab ${st.tabCliente===k?'on':''}" data-t="${k}">${i}${v}</button>`).join('')}</div>
+    ${(G=>{ const g=G.find(g=>g[2].some(p=>p[0]===st.tabCliente))||G[0]; return `<div class="tabs">${G.map(([i,t,P])=>`<button class="tab ${P===g[2]?'on':''}" data-t="${P[0][0]}">${I[i]}${t}</button>`).join('')}</div>${g[2].length>1?`<div class="tabs gtabs gsub">${g[2].map(([k,t])=>`<button class="tab ${st.tabCliente===k?'on':''}" data-t="${k}">${t}</button>`).join('')}</div>`:''}`; })([['cal','Plan',[['calendario','Calendario'],['proceso','Proceso'],['ruta','Su ruta']]],['video','Vídeos',[['guiones','Guiones'],['videos','Sus vídeos'],['revisiones','Revisiones']]],['upload','Material',[['material','Material']]],['key','Solo para ti',[['tareas','Tareas internas'],...(st.esSocio?[['acceso','Acceso del cliente']]:[])]]])}
     <div id="cBody"></div>`);
   $('#bVolver').onclick=e=>{ e.preventDefault(); st.cliente=null; ir('clientes'); };
   $('#bEditC')?.addEventListener('click', ()=>editarCliente(c));
@@ -1184,6 +1195,7 @@ async function subirConProgreso(path, file, onP){
   });
 }
 async function abrirRevision(v){
+  if(!st.esEquipo){ st.vista='c_revisiones'; menuCliente(); }
   const equipo = st.esEquipo;
   const { data:url, error } = await sb.storage.from('videos').createSignedUrl(v.storage_path, 60*60*6);
   if(error) return err(error);
@@ -1841,14 +1853,13 @@ async function vistaPanel(v, V){
   const cab=(t,s,x='')=>`<div class="head"><div><h2 class="title">${t}</h2><div class="sub">${s}</div></div>${x}</div>`;
   if(v==='c_inicio'){
     const PR=await datosProceso(cid);
-    const f=faseActual(D.pasos), L=D.pasos.filter(p=>p.fase===f), dia=diaDe(st.miCliente), nl=MODULOS.reduce((a,m)=>a+m[2].length,0);
+    const f=faseActual(D.pasos), L=D.pasos.filter(p=>p.fase===f), dia=diaDe(st.miCliente);
     const paso=q=>L.find(p=>p.quien===q&&p.estado==='en_proceso')||L.find(p=>p.quien==='juntos'&&p.estado==='en_proceso')||L.find(p=>[q,'juntos'].includes(p.quien)&&p.estado==='libre'), px=paso('x'), pt=paso('tu');
-    const ver=V.filter(x=>enLista(x)&&x.estado==='en_revision'&&!cerrado(x)), gr=D.guiones.filter(g=>g.semana===semCli(dia)&&['grabar','cambios'].includes(g.estado)).length;
+    const ver=V.filter(x=>enLista(x)&&x.estado==='en_revision'&&!cerrado(x));
     const parte=(q,p,vacio)=>`<div><div class="small">${q}</div>${p?`<b>${esc(p.titulo)}</b><p>${esc(p.detalle||'')}</p>`:`<b>${vacio}</b>`}</div>`;
     pagina(`<div class="xhero"><img src="x_panel.jpg" alt="X apuntando en una libreta"><div class="txt"><div class="small">Día ${dia} de 30</div><h2>${saludo()}, ${esc((st.miCliente.nombre||'').split(' ')[0])}</h2><p>${dia===1?'Empezamos. Aquí ves cada día por dónde vamos.':`Vamos por ${FASES[f][0].toLowerCase()}: ${FASES[f][1].toLowerCase()}.`}</p>${dosBarras(D.pasos)}<button class="verbien" id="vBien">${I.play} Ver la bienvenida</button></div></div>
       ${ver.length?`<div class="card aviso"><div><h3>${ver.length===1?'Tienes un vídeo para ver':`Tienes ${ver.length} vídeos para ver`}</h3><p>${plazoTxt(ver[0])}</p></div><button class="btn" data-video="${ver[0].id}">${I.play} Verlo</button></div>`:''}${necesitoHTML(PR,D.guiones,dia)}
-      <div class="card" style="margin-bottom:18px"><div class="blkhead"><h3 class="blk">Ahora mismo</h3><a href="#" class="small" data-go="c_ruta">Ver la ruta entera</a></div><div class="ahora2">${px&&px===pt?parte('Lo hacemos juntos',px):parte('X está con',px,'Todo entregado')+parte('Tu parte',pt,'Lo tuyo está al día')}</div></div>
-      <div class="grid g3 tres"><div class="card kpi click" data-go="c_guiones"><div class="ic">${I.edit}</div><div class="v">${gr}</div><div class="l">Guiones por grabar esta semana</div></div><div class="card kpi click" data-go="c_videos"><div class="ic">${I.video}</div><div class="v">${V.filter(x=>!x.publicado_el).length}</div><div class="l">Vídeos en marcha</div></div><div class="card kpi click" data-go="c_aprende"><div class="ic">${I.play}</div><div class="v">${D.vistas.length}<small> / ${nl}</small></div><div class="l">Lecciones vistas</div></div></div>`);
+      <div class="card" style="margin-bottom:18px"><div class="blkhead"><h3 class="blk">Ahora mismo</h3><a href="#" class="small" data-go="c_ruta">Ver la ruta entera</a></div><div class="ahora2">${px&&px===pt?parte('Lo hacemos juntos',px):parte('X está con',px,'Todo entregado')+parte('Tu parte',pt,'Lo tuyo está al día')}</div></div>`);
     $('#main').querySelector('[data-video]')?.addEventListener('click',()=>abrirRevision(ver[0]));
     $('#vBien').onclick=()=>bienvenida(st.miCliente,true);
     $('#main').querySelectorAll('[data-dh]').forEach(b=>b.onclick=()=>{ st.semP=lunesDe(b.dataset.dh); st.diaP=b.dataset.dh; irC('c_proceso'); });
@@ -1858,23 +1869,17 @@ async function vistaPanel(v, V){
   else if(v==='c_guia'){ pagina(cab('Cómo trabajamos','Cada proceso, paso a paso: qué hago yo, qué haces tú y dónde está.')+guiaCliente(st.miCliente)); }
   else if(v==='c_ruta'){ pagina(cab('Tu ruta','Por dónde vamos, en qué estoy yo y en qué estás tú.')+rutaHTML(D.pasos)); }
   else if(v==='c_guiones'){ D.semana=semCli(diaDe(st.miCliente)); pagina(cab('Tus guiones',st.tipoG?'Abre una tarjeta para ver cómo se graba y qué decir.':'Entra en un apartado. Dentro tienes los tipos de vídeo y los guiones de cada semana.')+guionesHTML(D, diaDe(st.miCliente))); enlazarGuiones(D, cid, re); }
-  else if(v==='c_aprende'){ pagina(cab('Aprende','Lo básico, en vídeos cortos: qué estamos haciendo en tu cuenta y por qué. Se quedan aquí siempre.')+aprenderHTML(D.vistas)); enlazarAprender(cid, D.vistas, re); }
+  else if(v==='c_aprende'){ pagina(cab('Lecciones','Lo básico, en vídeos cortos: qué estamos haciendo en tu cuenta y por qué. Se quedan aquí siempre.')+aprenderHTML(D.vistas)); enlazarAprender(cid, D.vistas, re); }
   else { pagina(cab('Tu mapa','Cómo pasa una persona de ver un vídeo tuyo a ser cliente.')+mapaHTML(D.vistas)); enlazarMapa(()=>irC('c_aprende')); }
   $('#main').querySelectorAll('[data-go]').forEach(el=>el.onclick=e=>{ e.preventDefault(); irC(el.dataset.go); });
 }
 function menuCliente(){
-  const n=(v,icon,txt)=>`<button class="nav ${st.vista===v?'on':''}" data-v="${v}">${icon}<span>${txt}</span></button>`;
   $('#side').innerHTML = `
     <div class="brand"><img src="logo.svg" alt=""><b>Panel</b></div>
-    <div class="sec">Tu panel</div>
-    ${n('c_inicio',I.home,'Inicio')}${n('c_calendario',I.cal,'Calendario')}${n('c_proceso',I.list,'Proceso')}
-    <div class="sec">Tus vídeos</div>
-    ${n('c_guiones',I.edit,'Guiones')}${n('c_videos',I.video,'Vídeos')}${n('c_revisiones',I.check,'Revisiones')}${n('c_material',I.upload,'Tu material')}
-    <div class="sec">Tu cuenta</div>
-    ${n('c_ruta',I.rocket,'Tu ruta')}${esMentoria(st.miCliente)?n('c_aprende',I.play,'Aprende')+n('c_mapa',I.spark,'Tu mapa'):''}${n('c_guia',I.free,'Cómo trabajamos')}
+    ${G_CLIENTE(st.miCliente).map(navGrupo).join('')}
     <div class="me" style="margin-top:auto"><div class="av">${ini(st.miCliente||st.perfil)}</div><div><div class="nm">${esc(st.miCliente?.nombre||'')}</div><div class="rl">Cliente</div></div><button title="Salir" onclick="salir()">${I.out.replace('<svg','<svg width="17" height="17"')}</button></div>`;
-  $('#side').querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{ st.tipoG=st.semG=st.apG=st.redG=st.semP=st.diaP=st.mesP=null; irC(b.dataset.v); });
-  const on=$('#side').querySelector('.nav.on'); if(on&&innerWidth<901) $('#side').scrollLeft=on.offsetLeft-60;
+  $('#side').querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>abrirVista(b.dataset.v));
+  veActiva($('#side'));
 }
 async function irC(v){
   st.vista=v; menuCliente();
@@ -1883,6 +1888,7 @@ async function irC(v){
     sb.rpc('progreso_cliente', { p_mes: mesISO(st.mes) }),
   ]);
   const V=vids||[], P=prog||[], h=P.filter(t=>t.estado==='hecho').length;
+  st.porVer=V.filter(x=>enLista(x)&&x.estado==='en_revision'&&!cerrado(x)).length; menuCliente();
   const progreso = () => `<div class="weeks">${[1,2,3,4,5].map(s=>`<div class="week ${s===semanaActual()?'now':''}"><h4><b>Semana ${s}</b>${s===semanaActual()?'<span class="now-tag">Ahora</span>':`<span>días ${semanaRango(st.mes,s)}</span>`}</h4>
       ${P.filter(t=>t.semana===s).map(t=>`<div class="task ${t.estado}" style="cursor:default"><div class="t">${esc(t.titulo)}</div><div class="m"><span class="st ${t.estado}">${t.estado==='libre'?'Pendiente':ESTADOS[t.estado]}</span>${t.tipo!=='otra'?`<span class="pill">${TIPOS[t.tipo]}</span>`:''}${t.red_social?`<span class="pill">${esc(t.red_social)}</span>`:''}</div></div>`).join('') || '<div class="small" style="padding:4px">—</div>'}</div>`).join('')}</div>`;
   if(['c_inicio','c_ruta','c_guiones','c_aprende','c_mapa','c_calendario','c_proceso','c_material','c_guia'].includes(v)) return vistaPanel(v, V);
