@@ -175,13 +175,13 @@ main,.pie{margin-left:var(--barra);container-type:inline-size}
 .op input:focus-visible{outline:none}
 .op label:has(:focus-visible){outline:2px solid #0a0a0b;outline-offset:2px}
 .par{display:grid;grid-template-columns:1fr 1fr;gap:26px 18px}
-.mal>legend::after,.mal>label::after{content:attr(data-e);display:block;font-size:15px;font-weight:400;color:#b3221b}
-.mal input[type=text],.mal input[type=email],.mal textarea,.mal .op label{border-color:#b3221b}
+.mal>legend::after,.mal>label::after{content:attr(data-e);display:table;margin-top:7px;padding:4px 10px;font-size:14px;font-weight:600;background:#b3221b;color:#fff;border-radius:7px}
+.mal input[type=text],.mal input[type=email],.mal textarea,.mal input[type=tel],.mal .op label{border-color:#b3221b;background:#fdf1f0}.mal .op label{color:#0a0a0b}.acepto.mal{color:#b3221b;font-weight:600}.acepto.mal input{outline:2px solid #b3221b;outline-offset:2px}
 .acepto{display:flex;gap:12px;align-items:flex-start;font-size:16px;color:var(--txt);cursor:pointer}
 .acepto input{flex:none;width:22px;height:22px;margin-top:2px;accent-color:#0a0a0b}
 .pasa{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:auto;padding-top:34px}
 .error{color:#b3221b;font-size:16px}
-.error:not(:empty){margin-top:20px}
+.error:not(:empty){margin-top:24px;padding:14px 18px;border:1.5px solid #b3221b;border-radius:11px;background:#fdf1f0;font-weight:600}
 .trampa{position:absolute;left:-9999px}
 .lista .gran{font-size:clamp(58px,7cqw,92px)}
 .lista p{color:var(--txt);max-width:34em}
